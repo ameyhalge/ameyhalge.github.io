@@ -44,7 +44,8 @@ function mod(m) {
   let h = '';
   if (m.v) h += m.v.map(v => `<video class="vid mod" src="${esc(v)}" controls playsinline preload="metadata"></video>`).join('');
   if (m.i && m.i.length) {
-    h += `<div class="mod row">${m.i.map(s => { LB.push(url(m.big?.[m.i.indexOf(s)] || s)); return `<div><img loading="lazy" data-i="${LB.length-1}" src="${esc(url(s))}" alt=""></div>`; }).join('')}</div>`;
+    if (m.i.length > 4) h += `<div class="mod masonry">${m.i.map(s => { LB.push(url(s)); return `<img loading="lazy" data-i="${LB.length-1}" src="${esc(url(s))}" alt="">`; }).join('')}</div>`;
+    else h += `<div class="mod row">${m.i.map(s => { LB.push(url(m.big?.[m.i.indexOf(s)] || s)); return `<div><img loading="lazy" data-i="${LB.length-1}" src="${esc(url(s))}" alt=""></div>`; }).join('')}</div>`;
   }
   if (m.cap) h += `<p class="cap">${m.cap.map(esc).join(' · ')}</p>`;
   return h;

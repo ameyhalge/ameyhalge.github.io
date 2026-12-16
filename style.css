@@ -44,6 +44,8 @@ main{padding:0 clamp(16px,4vw,60px) 80px;min-height:70vh;outline:none}
 .row > *{flex:1 1 0}
 .row > :only-child{flex:none;width:100%}
 @media (max-width:640px){.row{flex-direction:column;gap:26px}.row > *{flex:none!important;width:100%}}
+.masonry{columns:3 260px;column-gap:20px}
+.masonry img{width:100%;margin:0 0 20px;break-inside:avoid;cursor:zoom-in;background:#f3f3f3}
 .txt{max-width:760px;margin:46px auto;font-size:16px;line-height:1.75}
 .txt.center{text-align:center}
 .txt h1,.txt h2,.txt h3{font-weight:400}
