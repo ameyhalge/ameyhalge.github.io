@@ -8,7 +8,6 @@ const url = s => {
   const [file, h] = s.slice(1).split('~');
   return LOCAL ? 'img/' + file : BASE + file + (h ? '?h=' + h : '');
 };
-const small = s => s && s.replace(/_rw_(3840|1920)\./, '_rw_1200.');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const S = window.SITE;
@@ -28,7 +27,7 @@ const owner = {};
 for (const n of S.nav) (S.pages[n.slug]?.covers || []).forEach(c => { owner[c.h] ??= n.slug; });
 
 const card = c => `<a class="card" href="#/${c.h}">
-  <div class="ph"><img loading="lazy" src="${esc(url(small(c.im)))}" alt="${esc(c.t)}"></div>
+  <div class="ph"><img loading="lazy" src="${esc(url(c.im))}" alt="${esc(c.t)}"></div>
   <h3>${esc(c.t)}</h3>${c.tg ? `<p>${esc(c.tg)}</p>` : ''}</a>`;
 
 function gallery(slug) {
@@ -45,7 +44,7 @@ function mod(m) {
   let h = '';
   if (m.v) h += m.v.map(v => `<video class="vid mod" src="${esc(v)}" controls playsinline preload="metadata"></video>`).join('');
   if (m.i && m.i.length) {
-    h += `<div class="mod row">${m.i.map(s => { LB.push(url(s)); return `<div><img loading="lazy" data-i="${LB.length-1}" src="${esc(url(m.i.length > 2 ? small(s) : s))}" alt=""></div>`; }).join('')}</div>`;
+    h += `<div class="mod row">${m.i.map(s => { LB.push(url(m.big?.[m.i.indexOf(s)] || s)); return `<div><img loading="lazy" data-i="${LB.length-1}" src="${esc(url(s))}" alt=""></div>`; }).join('')}</div>`;
   }
   if (m.cap) h += `<p class="cap">${m.cap.map(esc).join(' · ')}</p>`;
   return h;
