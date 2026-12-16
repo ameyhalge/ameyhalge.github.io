@@ -107,7 +107,7 @@ render();
 // side-by-side images: give each its width in proportion to its shape, so rows line up
 app.addEventListener('load', e => {
   const im = e.target;
-  if (im.tagName === 'IMG' && im.parentElement.parentElement.classList.contains('row') && im.naturalHeight)
+  if (im.tagName === 'IMG' && im.parentElement.parentElement.classList.contains('row') && im.parentElement.parentElement.children.length > 1 && im.naturalHeight)
     im.parentElement.style.flex = `${im.naturalWidth / im.naturalHeight} 1 0`;
 }, true);
 
